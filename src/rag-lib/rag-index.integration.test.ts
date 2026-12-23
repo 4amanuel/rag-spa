@@ -7,10 +7,14 @@ const llamaMocks = vi.hoisted(() => ({
 }));
 
 vi.mock('@huggingface/transformers', () => {
-  const extractor = vi.fn(async () => ({ data: new Float32Array([0.1, 0.2]) }));
+  const extractor = vi.fn(() =>
+    Promise.resolve({ data: new Float32Array([0.1, 0.2]) })
+  );
 
   const generator = Object.assign(
-    vi.fn(async () => [{ generated_text: '<answer>Test answer</answer>' }]),
+    vi.fn(() =>
+      Promise.resolve([{ generated_text: '<answer>Test answer</answer>' }])
+    ),
     {
       tokenizer: {
         apply_chat_template: vi.fn(() => 'formatted prompt'),
@@ -20,8 +24,8 @@ vi.mock('@huggingface/transformers', () => {
 
   return {
     env: { allowLocalModels: true },
-    pipeline: vi.fn(async (task: string) =>
-      task === 'feature-extraction' ? extractor : generator
+    pipeline: vi.fn((task: string) =>
+      Promise.resolve(task === 'feature-extraction' ? extractor : generator)
     ),
   };
 });
@@ -36,9 +40,7 @@ vi.mock('llamaindex', () => {
     }
   }
 
-  class PromptTemplate {
-    constructor(_options: unknown) {}
-  }
+  class PromptTemplate {}
 
   class VectorStoreIndex {
     static fromDocuments = llamaMocks.fromDocuments;
