@@ -1,0 +1,62 @@
+{
+  "name": "rag-spa",
+  "version": "0.0.1",
+  "description": "A RAG demo app built with Quasar Framework and Vue.js and LLamaIndex",
+  "productName": "RAG-demo",
+  "author": "4amanuel <4amanuel@gmail.com>",
+  "packageManager": "pnpm@10.6.1",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "prettier --write \"**/*.{js,ts,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint --fix -c ./eslint.config.js \"./src*/**/*.{ts,js,cjs,mjs,vue}\"",
+    "lint:check": "prettier \"**/*.{js,ts,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{ts,js,cjs,mjs,vue}\"",
+    "dev": "quasar dev",
+    "build": "quasar build",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
+    "postinstall": "quasar prepare --silent"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@quasar/extras": "^2.1.0",
+    "llamaindex": "^0.12.1",
+    "pinia": "^4.0.2",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.22",
+    "vue-i18n": "^11.3.0",
+    "vue-router": "^5.0.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@intlify/unplugin-vue-i18n": "^11.0.0",
+    "@quasar/app-vite": "^3.10.4",
+    "@types/node": "^22.19.11",
+    "@vue/eslint-config-prettier": "^10.2.0",
+    "@vue/eslint-config-typescript": "^14.7.0",
+    "@vue/test-utils": "^2.6.0",
+    "autoprefixer": "^10.4.27",
+    "eslint": "^10.8.0",
+    "eslint-plugin-vue": "^10.8.0",
+    "globals": "^17.4.0",
+    "jsdom": "^31.3.0",
+    "postcss": "^8.5.8",
+    "prettier": "^3.8.1",
+    "typescript": "^6.0.0",
+    "vite-plugin-checker": "^0.14.5",
+    "vitest": "^5.1.2",
+    "vue-eslint-parser": "^10.4.0",
+    "vue-tsc": "^3.3.3"
+  },
+  "keywords": [
+    "quasar",
+    "quasar-app",
+    "quasar-cli",
+    "quasar-app-vite",
+    "vite",
+    "vue",
+    "vuejs"
+  ],
+  "engines": {
+    "node": ">= 26 || ^24 || ^22.12"
+  }
+}

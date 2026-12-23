@@ -1,0 +1,16 @@
+# https://pnpm.io/settings
+
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: true
+  electron-winstaller: true
+  esbuild: true
+  lightningcss: true
+  onnxruntime-node: true
+  protobufjs: false
+  rolldown: true
+  tree-sitter: false
+  unrs-resolver: true
+permissions:
+  vue-router:
+    skills: true
